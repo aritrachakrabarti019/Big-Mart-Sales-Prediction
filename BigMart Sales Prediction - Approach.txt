@@ -1,0 +1,62 @@
+BigMart Sales Prediction - Approach & Methodology
+
+Objective
+The goal was to build a predictive model for estimating Item_Outlet_Sales for BigMart products using historical sales data and outlet/product attributes. The task is a regression problem, evaluated using Root Mean Squared Error (RMSE).
+
+Data Understanding & Preparation
+Two datasets were provided:
+
+Train: 8,523 rows with target Item_Outlet_Sales.
+
+Test: 5,681 rows without target.
+
+Steps taken:
+a) Data Cleaning
+
+Standardized Item_Fat_Content values to Low Fat, Regular, Non-Edible.
+
+Replaced zero Item_Visibility values with NaN, imputed with item-level median.
+
+Imputed missing Item_Weight with item-level median.
+
+Imputed missing Outlet_Size with mode per Outlet_Type.
+
+b) Feature Engineering
+
+Item_Category from first 2 characters of Item_Identifier (FD, DR, NC).
+
+Outlet_Years: Years since establishment (2013 - Outlet_Establishment_Year).
+
+Visibility_MeanRatio: Visibility / mean visibility for that item.
+
+Log_MRP, Log_Visibility, Log_Weight for skew reduction.
+
+MRP_Bin: Quantile binning of MRP.
+
+c) Encoding
+
+One-hot encoding for categorical variables.
+
+No scaling for tree-based models.
+
+Model Selection & Training
+Evaluated models using 5-fold cross-validation:
+
+CatBoost
+
+LightGBM
+
+XGBoost
+
+HistGradientBoostingRegressor
+
+CatBoost achieved the best CV RMSE and was chosen as the final model.
+
+Final Model Training & Prediction
+Retrained CatBoost on full training data with preprocessing pipeline.
+Predictions clipped at 0 to avoid negative sales.
+Submission file columns: Item_Identifier, Outlet_Identifier, Item_Outlet_Sales.
+
+Evaluation & Expected Performance
+Mean CV RMSE ~ 1115, low variance across folds.
+Improvements possible via further feature engineering and model ensembling.
